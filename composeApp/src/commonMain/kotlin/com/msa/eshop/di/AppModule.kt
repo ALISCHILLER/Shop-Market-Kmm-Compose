@@ -20,15 +20,14 @@ import com.msa.eshop.presentation.profile.ChangePasswordViewModel
 import com.msa.eshop.presentation.profile.ProfileViewModel
 import com.msa.eshop.presentation.remote.RemoteStatusViewModel
 import org.koin.compose.viewmodel.dsl.viewModel
-import org.koin.core.KoinApplication
-import org.koin.core.context.GlobalContext
 import org.koin.core.context.startKoin
 import org.koin.core.module.Module
 import org.koin.dsl.module
 
-fun initKoin(vararg platformModules: Module): KoinApplication {
-    GlobalContext.getOrNull()?.let { return it }
-    return startKoin { modules(listOf(commonModule) + platformModules) }
+fun initKoin(vararg platformModules: Module) {
+    startKoin {
+        modules(listOf(commonModule) + platformModules)
+    }
 }
 
 val commonModule = module {

@@ -49,7 +49,12 @@ class CatalogViewModel(
     }
 
     val state: StateFlow<CatalogUiState> =
-        combine(query.debounce(200).distinctUntilChanged(), selectedGroup.distinctUntilChanged()) { q, group -> q to group }
+        combine(
+            query.debounce(200).distinctUntilChanged(),
+            selectedGroup
+        ) { q, group ->
+            q to group
+        }
             .flatMapLatest { (q, group) ->
                 combine(
                     catalogRepository.observeProducts(group, q),

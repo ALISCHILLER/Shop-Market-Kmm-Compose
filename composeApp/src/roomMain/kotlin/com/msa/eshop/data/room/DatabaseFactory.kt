@@ -4,9 +4,11 @@ import androidx.room.RoomDatabase
 import androidx.sqlite.driver.bundled.BundledSQLiteDriver
 import kotlinx.coroutines.Dispatchers
 
-fun buildRoomDatabase(builder: RoomDatabase.Builder<EShopDatabase>): EShopDatabase =
+fun buildRoomDatabase(
+    builder: RoomDatabase.Builder<EShopDatabase>
+): EShopDatabase =
     builder
         .setDriver(BundledSQLiteDriver())
         .setQueryCoroutineContext(Dispatchers.Default)
-        .fallbackToDestructiveMigration()
+        .fallbackToDestructiveMigration(dropAllTables = true)
         .build()

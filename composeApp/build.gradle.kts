@@ -94,7 +94,13 @@ kotlin {
                 implementation(libs.ktor.client.auth)
 
                 implementation(libs.napier)
+            }
+        }
 
+        val mapLibreMain by creating {
+            dependsOn(commonMain)
+
+            dependencies {
                 implementation(libs.maplibre.compose)
             }
         }
@@ -110,6 +116,7 @@ kotlin {
 
         val androidMain by getting {
             dependsOn(roomMain)
+            dependsOn(mapLibreMain)
 
             dependencies {
                 implementation(libs.androidx.activity.compose)
@@ -123,15 +130,12 @@ kotlin {
 
         val iosMain by creating {
             dependsOn(roomMain)
+            dependsOn(mapLibreMain)
 
             dependencies {
                 implementation(libs.ktor.client.darwin)
             }
         }
-
-//        val iosX64Main by getting {
-//            dependsOn(iosMain)
-//        }
 
         val iosArm64Main by getting {
             dependsOn(iosMain)
@@ -143,6 +147,7 @@ kotlin {
 
         val desktopMain by getting {
             dependsOn(roomMain)
+            dependsOn(mapLibreMain)
 
             dependencies {
                 implementation(compose.desktop.currentOs)
