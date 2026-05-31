@@ -47,7 +47,7 @@ kotlin {
     }
 
     listOf(
-        iosX64(),
+//        iosX64(),
         iosArm64(),
         iosSimulatorArm64()
     ).forEach { iosTarget ->
@@ -129,9 +129,9 @@ kotlin {
             }
         }
 
-        val iosX64Main by getting {
-            dependsOn(iosMain)
-        }
+//        val iosX64Main by getting {
+//            dependsOn(iosMain)
+//        }
 
         val iosArm64Main by getting {
             dependsOn(iosMain)
@@ -169,7 +169,7 @@ kotlin {
 dependencies {
     add("kspAndroid", libs.androidx.room.compiler)
     add("kspDesktop", libs.androidx.room.compiler)
-    add("kspIosX64", libs.androidx.room.compiler)
+//    add("kspIosX64", libs.androidx.room.compiler)
     add("kspIosArm64", libs.androidx.room.compiler)
     add("kspIosSimulatorArm64", libs.androidx.room.compiler)
 }
